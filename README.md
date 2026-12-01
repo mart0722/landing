@@ -6,11 +6,21 @@ EX2ToolsIV собирает в одном приложении телеметр�
 
 ## Скачать
 
-Актуальная версия - **2.3.11**.
+Актуальная версия - **2.3.12**.
 
-[Скачать APK](https://github.com/mart0722/EX2ToolsIV/releases/download/v2.3.11/EX2ToolsIV-2.3.11.apk) · [Все релизы](https://github.com/mart0722/EX2ToolsIV/releases) · [Подготовка флешки](usb-install.zip)
+[Скачать APK](https://github.com/mart0722/EX2ToolsIV/releases/download/v2.3.12/EX2ToolsIV-2.3.12.apk) · [Все релизы](https://github.com/mart0722/EX2ToolsIV/releases) · [Подготовка флешки](usb-install.zip)
 
 APK занимает около 86 МБ. Устанавливайте только на совместимую прошивку Geely EX2.
+
+## Что нового в 2.3.12
+
+- **Медиамост.** Название, исполнитель и обложка сторонних плееров (Yandex Music,
+  Spotify, YouTube Music) выводятся в штатный трей/щиток; кнопки руля управляют
+  текущим плеером. Включается в «Кнопки руля» → «Медиа». При CarPlay/Android Auto
+  мост уступает проекции.
+- **Стабильность фона задней передачи.** Повторы после загрузки, поиск цели по
+  нескольким путям, ADB/su-фолбэк и понятная диагностика при ошибке.
+- Подробнее: [RELEASE_2.3.12.md](https://github.com/mart0722/EX2ToolsIV/blob/main/RELEASE_2.3.12.md).
 
 ## Что нового в 2.3.11
 
