@@ -990,6 +990,21 @@ body.modal-open { overflow: hidden; }
   font-size: 13px;
 }
 
+.modal-warning {
+  margin: 14px 0 0;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 170, 60, 0.45);
+  border-radius: 14px;
+  background: rgba(255, 170, 60, 0.1);
+  color: #ffd9a3;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.modal-warning strong {
+  color: #fff;
+}
+
 .modal-body code {
   padding: 2px 7px;
   border: 1px solid var(--line);
