@@ -119,15 +119,15 @@
   start();
 })();
 
-/* USB install modal */
+/* Modals: USB install, sensor */
 
 (() => {
-  const modal = document.getElementById("usb-modal");
-  if (!modal) return;
+  const modals = Array.from(document.querySelectorAll(".modal"));
+  if (!modals.length) return;
 
-  const video = document.getElementById("usb-video");
   const live = document.getElementById("usb-code-live");
   const pad2 = (value) => String(value).padStart(2, "0");
+  const lastFocus = new Map();
 
   function codeFor(date) {
     const month = date.getMonth() + 1;
@@ -139,10 +139,8 @@
     if (live) live.textContent = codeFor(new Date());
   }
 
-  let lastFocus = null;
-
-  function open() {
-    lastFocus = document.activeElement;
+  function open(modal) {
+    lastFocus.set(modal, document.activeElement);
     modal.hidden = false;
     document.body.classList.add("modal-open");
     update();
@@ -150,31 +148,40 @@
     if (button) button.focus();
   }
 
-  function close() {
-    if (modal.hidden) return;
+  function close(modal) {
+    if (!modal || modal.hidden) return;
     modal.hidden = true;
-    document.body.classList.remove("modal-open");
+    const video = modal.querySelector("video");
     if (video) video.pause();
-    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    if (!modals.some((el) => !el.hidden)) {
+      document.body.classList.remove("modal-open");
+    }
+    const previous = lastFocus.get(modal);
+    if (previous && typeof previous.focus === "function") previous.focus();
   }
 
-  document.querySelectorAll('[data-open-modal="usb-modal"]').forEach((el) => {
+  document.querySelectorAll("[data-open-modal]").forEach((el) => {
     el.addEventListener("click", (event) => {
       event.preventDefault();
-      open();
+      const modal = document.getElementById(el.getAttribute("data-open-modal"));
+      if (modal) open(modal);
     });
   });
 
-  modal.querySelectorAll("[data-close-modal]").forEach((el) => {
-    el.addEventListener("click", close);
+  modals.forEach((modal) => {
+    modal.querySelectorAll("[data-close-modal]").forEach((el) => {
+      el.addEventListener("click", () => close(modal));
+    });
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") close();
+    if (event.key !== "Escape") return;
+    const openModal = modals.find((el) => !el.hidden);
+    if (openModal) close(openModal);
   });
 
   window.setInterval(() => {
-    if (!modal.hidden) update();
+    if (modals.some((el) => !el.hidden)) update();
   }, 30000);
 
   update();

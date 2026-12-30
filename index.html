@@ -22,6 +22,7 @@
       </a>
       <nav class="nav" aria-label="Разделы сайта">
         <a href="#features">Возможности</a>
+        <a href="#sensor">Датчик</a>
         <a href="#install">Установка</a>
         <a href="#screens">Скриншоты</a>
         <a href="#offline">Офлайн</a>
@@ -55,6 +56,10 @@
           <button class="button button-ghost" type="button" data-open-modal="usb-modal" aria-haspopup="dialog">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v4h6V3M9 7l-1 4v6a4 4 0 0 0 8 0v-6l-1-4M12 11v3"/></svg>
             Подготовка флешки
+          </button>
+          <button class="button button-ghost" type="button" data-open-modal="sensor-modal" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0Z"/><path d="M12 9v7"/></svg>
+            Датчик Xiaomi
           </button>
           <a class="button button-ghost" href="https://github.com/mart0722/EX2ToolsIV" target="_blank" rel="noopener">
             Исходный код
@@ -154,7 +159,7 @@
           <article class="feature-card">
             <span class="feature-index">02</span>
             <h3>Климат-контроль</h3>
-            <p>Автоматический термостат по беспроводному датчику в салоне. Режимы «Авто» и «Гибкий», раздельный обдув при нагреве и поддержании, зимний режим без охлаждения, полное отключение рециркуляции, влажность и проветривание.</p>
+            <p>Автоматический термостат по беспроводному датчику Xiaomi LYWSD03MMC в салоне. Режимы «Авто» и «Гибкий», раздельный обдув при нагреве и поддержании, зимний режим без охлаждения, полное отключение рециркуляции, влажность и проветривание.</p>
           </article>
           <article class="feature-card">
             <span class="feature-index">03</span>
@@ -206,6 +211,50 @@
             <h3>Режимы и комфорт</h3>
             <p>Эко / Комфорт / Спорт, рекуперация, удержание режима. Автоблокировки дверей и экрана, окна за дверью, дворники при запирании, восстановление обогревов.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sensor-section" id="sensor" aria-labelledby="sensor-title">
+      <div class="container">
+        <div class="sensor-panel">
+          <div class="sensor-media">
+            <img src="sensor.jpg" alt="Датчик Xiaomi Mijia LYWSD03MMC: 25.8 °C и влажность 36 %" width="500" height="500" loading="lazy">
+          </div>
+          <div class="sensor-copy">
+            <div class="eyebrow"><span></span> ДАТЧИК В САЛОН</div>
+            <h2 id="sensor-title">Температура салона по датчику Xiaomi</h2>
+            <p>
+              Для климат-контроля EX2ToolsIV подходит Bluetooth-датчик температуры и влажности
+              <strong>Xiaomi Mijia LYWSD03MMC</strong>. Он компактный, работает от батарейки и
+              читается ГУ напрямую — без проводов и интернета. Поддерживаются официальная
+              прошивка Xiaomi и кастомная прошивка pvvx.
+            </p>
+            <div class="sensor-compare">
+              <article class="sensor-option">
+                <span class="sensor-tag">Без перепрошивки</span>
+                <h3>Официальная прошивка</h3>
+                <ul>
+                  <li>Датчик работает в Xiaomi Home</li>
+                  <li>Нужен BLE Bind Key из аккаунта Xiaomi</li>
+                  <li>Показания обновляются примерно раз в минуту</li>
+                </ul>
+              </article>
+              <article class="sensor-option sensor-option--accent">
+                <span class="sensor-tag">Без ключа</span>
+                <h3>Прошивка pvvx</h3>
+                <ul>
+                  <li>Прошивается один раз через браузер</li>
+                  <li>Ключ не нужен — формат BTHome v2</li>
+                  <li>Передача каждые 2.5 с, измерения ~10 с</li>
+                </ul>
+              </article>
+            </div>
+            <div class="sensor-actions">
+              <button class="button button-primary" type="button" data-open-modal="sensor-modal" aria-haspopup="dialog">Инструкция по привязке</button>
+              <a class="button button-ghost" href="https://xiaomi.n-belchuk.xyz" target="_blank" rel="noopener">Получить ключ Xiaomi</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -394,6 +443,102 @@ Installation aborted.</pre>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
           Скачать для macOS
         </a>
+        <button class="button button-ghost" type="button" data-close-modal>Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="sensor-modal" role="dialog" aria-modal="true" aria-labelledby="sensor-modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card sensor-modal" role="document">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow"><span></span> ДАТЧИК В САЛОН</div>
+          <h2 id="sensor-modal-title">Xiaomi LYWSD03MMC</h2>
+        </div>
+        <button class="modal-close" type="button" aria-label="Закрыть окно" data-close-modal>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="sensor-intro">
+          <span class="sensor-thumb"><img src="sensor.jpg" alt="" width="500" height="500" loading="lazy"></span>
+          <div>
+            <p class="modal-lead">
+              LYWSD03MMC — Bluetooth-датчик температуры и влажности Xiaomi Mijia.
+              EX2ToolsIV читает его напрямую и использует для климат-контроля.
+              Подходят и официальная прошивка, и кастомная прошивка pvvx.
+            </p>
+            <p class="modal-note">Датчик должен лежать в салоне, а Bluetooth на ГУ — быть включён.</p>
+          </div>
+        </div>
+
+        <div class="sensor-compare sensor-compare--modal">
+          <article class="sensor-option">
+            <span class="sensor-tag">Официальная прошивка</span>
+            <h3>Без перепрошивки</h3>
+            <ul>
+              <li><strong>Ключ:</strong> нужен BLE Bind Key из Xiaomi Home</li>
+              <li><strong>Обновления:</strong> примерно раз в минуту</li>
+              <li><strong>Плюс:</strong> датчик продолжает работать в Xiaomi Home</li>
+            </ul>
+          </article>
+          <article class="sensor-option sensor-option--accent">
+            <span class="sensor-tag">Прошивка pvvx</span>
+            <h3>Без ключа, чаще данные</h3>
+            <ul>
+              <li><strong>Ключ:</strong> не нужен, формат BTHome v2 без шифрования</li>
+              <li><strong>Обновления:</strong> передача каждые 2.5 с, новые измерения примерно каждые 10 с (по умолчанию)</li>
+              <li><strong>Важно:</strong> после прошивки датчик не работает в Xiaomi Home</li>
+            </ul>
+          </article>
+        </div>
+
+        <h3>1. Официальная прошивка: получить ключ</h3>
+        <ol class="steps">
+          <li>Убедитесь, что датчик добавлен в приложение <strong>Xiaomi Home</strong> в вашем аккаунте.</li>
+          <li>Откройте <a href="https://xiaomi.n-belchuk.xyz" target="_blank" rel="noopener">xiaomi.n-belchuk.xyz</a>, выберите регион аккаунта Xiaomi Home (или оставьте «Автоматически · все регионы») и нажмите <strong>«Получить QR-код»</strong>.</li>
+          <li>Отсканируйте QR-код в Xiaomi Home (или откройте появившуюся ссылку входа на этом устройстве) и подтвердите вход.</li>
+          <li>Когда появится список BLE-устройств, выберите <strong>LYWSD03MMC</strong> и нажмите <strong>«Скопировать»</strong> рядом с <strong>BLE Bind Key</strong>. Это 32 hex-символа (0–9, A–F) — ключ привязки.</li>
+        </ol>
+
+        <h3>2. Прошивка pvvx: прошить датчик</h3>
+        <div class="modal-warning">
+          <strong>Перед прошивкой.</strong> Нужны телефон или компьютер с Chrome / Edge и Bluetooth, заряд батарейки датчика больше 40%. На Android, Windows и Linux в Chrome может понадобиться включить экспериментальные функции Web Bluetooth: откройте <code>chrome://flags/#enable-experimental-web-platform-features</code>, включите флаг и перезапустите браузер.
+        </div>
+        <ol class="steps">
+          <li>Откройте в Chrome или Edge страницу <a href="https://pvvx.github.io/ATC_MiThermometer/TelinkMiFlasher.html" target="_blank" rel="noopener">TelinkMiFlasher</a> — это веб-прошивалка pvvx.</li>
+          <li>Нажмите <strong>Connect</strong> и выберите в списке датчик <strong>LYWSD03MMC</strong>. Затем нажмите <strong>Do Activation</strong> и дождитесь завершения активации.</li>
+          <li>Нажмите кнопку <strong>Custom Firmware ver …</strong>, затем <strong>Start Flashing</strong>. Не отключайте датчик и не закрывайте вкладку до окончания прошивки — после неё датчик перезагрузится, а его Bluetooth-имя станет вида <code>ATC_F02AED</code>.</li>
+          <li>Снова нажмите <strong>Connect</strong> и выберите <strong>ATC_…</strong>. В настройках проверьте: <strong>Advertising type → BTHome v2</strong>. При желании измените частоту: <strong>Advertising interval</strong> (по умолчанию 2500 мс) и <strong>Measure interval</strong> (по умолчанию 4 × 2.5 с = 10 с). Нажмите <strong>Send Config</strong>.</li>
+        </ol>
+        <p class="modal-note">
+          Для новых ревизий LYWSD03MMC (HW B1.5/B1.6, выпуск с 03.2025) и прошивки 2.1.1_0159 pvvx рекомендует
+          сначала прошить предлагаемую на странице оригинальную «Original_OTA_…», а затем уже Custom Firmware;
+          может понадобиться привязка в Xiaomi Home. На старых ревизиях можно сразу ставить кастомную.
+          Вернуть официальную прошивку можно там же, выбрав Original firmware — подробности в
+          <a href="https://github.com/pvvx/ATC_MiThermometer" target="_blank" rel="noopener">README pvvx</a>.
+        </p>
+
+        <h3>3. Привязать датчик в EX2ToolsIV</h3>
+        <ol class="steps">
+          <li>В EX2ToolsIV откройте раздел <strong>«Климат-контроль»</strong> и спуститесь к блоку <strong>«ДАТЧИК»</strong>.</li>
+          <li>Нажмите <strong>«Найти датчик»</strong> и разрешите доступ к геолокации — без этого Android не показывает результаты Bluetooth-поиска. Держите датчик рядом с ГУ.</li>
+          <li><strong>Для pvvx:</strong> в списке «Датчики рядом» выберите строку с MAC-адресом и форматом <code>BTHome v2</code> (в строке сразу видна температура). Ключ не нужен — приложение само его очистит.</li>
+          <li><strong>Для официальной прошивки:</strong> выберите строку с MAC-адресом и форматом <code>MiBeacon</code>, затем нажмите <strong>«Ключ привязки (MiBeacon)»</strong>, проверьте MAC и вставьте скопированный BLE Bind Key (32 hex-символа). Нажмите <strong>«Сохранить»</strong>. MAC и ключ можно ввести и вручную в этом же окне.</li>
+          <li>Подождите первое обновление: в блоке «ДАТЧИК» появится строка вида <code>Салон 21.6° · 36% · батарея 78%</code>. Для автоматического управления климатом включите тумблер <strong>«Климат-контроль»</strong>.</li>
+          <li>Для удобства управления климатом на этом же экране включите тумблер <strong>«Оверлей «Климат-контроль»»</strong> в блоке <strong>«ВИДЖЕТ»</strong> — на рабочем столе появится плавающий виджет с температурой салона, влажностью и целевой температурой.</li>
+        </ol>
+        <p class="modal-note">
+          Если датчик не появился в списке, закройте и снова откройте «Найти датчик», подождите
+          до минуты (для официальной прошивки) или проверьте, что для pvvx выбран BTHome v2.
+        </p>
+      </div>
+
+      <div class="modal-actions">
+        <a class="button button-ghost" href="https://xiaomi.n-belchuk.xyz" target="_blank" rel="noopener">Получить ключ Xiaomi</a>
+        <a class="button button-ghost" href="https://pvvx.github.io/ATC_MiThermometer/TelinkMiFlasher.html" target="_blank" rel="noopener">Прошивалка pvvx</a>
         <button class="button button-ghost" type="button" data-close-modal>Закрыть</button>
       </div>
     </div>
